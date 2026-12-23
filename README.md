@@ -9,6 +9,7 @@ A Commodore 64/128 sprite editor that runs under a patched Windows 10 or Windows
 * Edit projects containing multiple sprites with all available attributes
 * Keyboard editing (like SPRIDEF on the Commodore 128), freehand drawing and line tool
 * Undo and redo
+* Rectangular selection, copy, paste and delete
 * Commodore BASIC 2.0 export for Commodore 64 and CBM Prg Studio export
 
 Website: <a href="https://sprdef2.winsoft.se/" target="_blank">https://sprdef2.winsoft.se/</a>

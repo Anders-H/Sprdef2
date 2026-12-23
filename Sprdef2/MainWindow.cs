@@ -73,6 +73,7 @@ public partial class MainWindow : Form
         ];
 
         InitializeComponent();
+        InitializeSelectionCommands();
     }
 
     private void addSpriteToolStripMenuItem_Click(object sender, EventArgs e)
@@ -976,6 +977,8 @@ public partial class MainWindow : Form
             spriteEditor.SetEditorTool(EditorToolEnum.CircleTool);
         else if (radioFloodFill.Checked)
             spriteEditor.SetEditorTool(EditorToolEnum.FloodFill);
+        else if (_radioSelection.Checked)
+            spriteEditor.SetEditorTool(EditorToolEnum.Selection);
     }
 
     private void windowToolStripMenuItem_DropDownOpened(object sender, EventArgs e)

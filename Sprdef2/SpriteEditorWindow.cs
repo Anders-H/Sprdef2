@@ -20,7 +20,18 @@ public partial class SpriteEditorWindow : Form
         _isUndo = false;
         Sprite = new SpriteRoot(false) { Name = UninitializedSpriteName };
         InitializeComponent();
+        spriteEditorControl1.SelectionChanged += (_, _) =>
+        {
+            if (MdiParent is MainWindow main && main.ActiveMdiChild == this)
+                main.UpdateSelectionCommands();
+        };
     }
+
+    internal SpriteEditorControl SelectionEditor => spriteEditorControl1;
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData) =>
+        (MdiParent is MainWindow main && main.ProcessSelectionShortcut(keyData)) ||
+        base.ProcessCmdKey(ref msg, keyData);
 
     public void ConnectSprite(SpriteRoot sprite, bool pushState)
     {
@@ -144,6 +155,9 @@ public partial class SpriteEditorWindow : Form
             case EditorToolEnum.FloodFill:
                 spriteEditorControl1.SetEditorTool(EditorToolEnum.FloodFill);
                 break;
+            case EditorToolEnum.Selection:
+                spriteEditorControl1.SetEditorTool(EditorToolEnum.Selection);
+                break;
             default:
                 throw new ArgumentOutOfRangeException(nameof(tool), tool, null);
         }
@@ -156,6 +170,11 @@ public partial class SpriteEditorWindow : Form
 
     public void Undo()
     {
+        if (spriteEditorControl1.IsPasting)
+        {
+            spriteEditorControl1.Deselect();
+            return;
+        }
         if (!_undoBuffer.Undo())
         {
             MessageBox.Show(this, @"Cannot undo at this time.", Text, MessageBoxButtons.OK, MessageBoxIcon.Information);

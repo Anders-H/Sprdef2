@@ -46,10 +46,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\C64Color\C64ColorControls\bin\Release\C64ColorControls.dll</HintPath>
     </Reference>
-    <Reference Include="EditStateSprite, Version=1.26.0.0, Culture=neutral, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\..\EditStateSprite\EditStateSprite\bin\Release\EditStateSprite.dll</HintPath>
-    </Reference>
     <Reference Include="System">
       <HintPath>C:\Program Files (x86)\Reference Assemblies\Microsoft\Framework\.NETFramework\v4.8\System.dll</HintPath>
     </Reference>
@@ -113,6 +109,7 @@
     <Compile Include="MainWindow.cs">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="MainWindow.Selection.cs" />
     <Compile Include="MainWindow.Designer.cs">
       <DependentUpon>MainWindow.cs</DependentUpon>
     </Compile>
@@ -259,6 +256,11 @@
     <None Include="Resources\112_ArrowReturnRight_Blue_16x16_72.png" />
     <Content Include="Sprdef2.ico" />
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <ProjectReference Include="..\..\EditStateSprite\EditStateSprite\EditStateSprite.csproj">
+      <Project>{2C0EB9F3-3521-4BC6-9829-9160C2E06B44}</Project>
+      <Name>EditStateSprite</Name>
+    </ProjectReference>
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
