@@ -42,15 +42,6 @@ public partial class ExportSpritesBasicDialog : Form
 
     private void btnOk_Click(object sender, EventArgs e)
     {
-        spritePickerControl1.StoreLocation();
-        spritePickerControl2.StoreLocation();
-        spritePickerControl3.StoreLocation();
-        spritePickerControl4.StoreLocation();
-        spritePickerControl5.StoreLocation();
-        spritePickerControl6.StoreLocation();
-        spritePickerControl7.StoreLocation();
-        spritePickerControl8.StoreLocation();
-
         if (!StoreSprites())
             return;
 
@@ -71,28 +62,28 @@ public partial class ExportSpritesBasicDialog : Form
         SelectedSprites = [];
 
         if (spritePickerControl1.Sprite != null)
-            SelectedSprites.Add(spritePickerControl1.Sprite);
+            SelectedSprites.Add(spritePickerControl1.CreateExportSprite()!);
 
         if (spritePickerControl2.Sprite != null)
-            SelectedSprites.Add(spritePickerControl2.Sprite);
+            SelectedSprites.Add(spritePickerControl2.CreateExportSprite()!);
 
         if (spritePickerControl3.Sprite != null)
-            SelectedSprites.Add(spritePickerControl3.Sprite);
+            SelectedSprites.Add(spritePickerControl3.CreateExportSprite()!);
 
         if (spritePickerControl4.Sprite != null)
-            SelectedSprites.Add(spritePickerControl4.Sprite);
+            SelectedSprites.Add(spritePickerControl4.CreateExportSprite()!);
 
         if (spritePickerControl5.Sprite != null)
-            SelectedSprites.Add(spritePickerControl5.Sprite);
+            SelectedSprites.Add(spritePickerControl5.CreateExportSprite()!);
 
         if (spritePickerControl6.Sprite != null)
-            SelectedSprites.Add(spritePickerControl6.Sprite);
+            SelectedSprites.Add(spritePickerControl6.CreateExportSprite()!);
 
         if (spritePickerControl7.Sprite != null)
-            SelectedSprites.Add(spritePickerControl7.Sprite);
+            SelectedSprites.Add(spritePickerControl7.CreateExportSprite()!);
 
         if (spritePickerControl8.Sprite != null)
-            SelectedSprites.Add(spritePickerControl8.Sprite);
+            SelectedSprites.Add(spritePickerControl8.CreateExportSprite()!);
 
         return SelectedSprites.Count > 0;
     }

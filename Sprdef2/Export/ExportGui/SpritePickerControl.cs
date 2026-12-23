@@ -58,7 +58,7 @@ public partial class SpritePickerControl : UserControl
             x = x switch
             {
                 < 0 => 0,
-                > 255 => 255,
+                > 511 => 511,
                 _ => x
             };
 
@@ -71,7 +71,7 @@ public partial class SpritePickerControl : UserControl
             x = x switch
             {
                 < 0 => 0,
-                > 255 => 255,
+                > 511 => 511,
                 _ => x
             };
 
@@ -88,8 +88,8 @@ public partial class SpritePickerControl : UserControl
 
             if (y < 0)
                 y = 0;
-            else if (y > 511)
-                y = 511;
+            else if (y > 255)
+                y = 255;
 
             return y;
         }
@@ -100,7 +100,7 @@ public partial class SpritePickerControl : UserControl
             y = y switch
             {
                 < 0 => 0,
-                > 511 => 511,
+                > 255 => 255,
                 _ => y
             };
 
@@ -126,15 +126,16 @@ public partial class SpritePickerControl : UserControl
         txtY.Text = Sprite.Y.ToString(CultureInfo.CurrentCulture);
     }
 
-    public void StoreLocation()
+    public SpriteRoot? CreateExportSprite()
     {
         if (Sprite == null)
-            return;
+            return null;
 
-        if (int.TryParse(txtX.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out var x))
-            Sprite.X = x;
-
-        if (int.TryParse(txtY.Text, NumberStyles.Any, CultureInfo.CurrentCulture, out var y))
-            Sprite.Y = y;
+        // Each export slot owns its position, even when several slots use the same sprite.
+        var sprite = Sprite.Duplicate();
+        sprite.Name = Sprite.Name;
+        sprite.X = X;
+        sprite.Y = Y;
+        return sprite;
     }
 }

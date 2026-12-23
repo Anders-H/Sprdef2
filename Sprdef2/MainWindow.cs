@@ -137,7 +137,9 @@ public partial class MainWindow : Form
             x.ParentForm = ActiveMdiChild;
             x.Sprite = w.Sprite;
             x.MultiColor = w.Sprite.MultiColor;
-            x.ShowDialog(this);
+
+            if (x.ShowDialog(this) != DialogResult.OK)
+                return;
 
             if (x.MultiColor != w.Sprite.MultiColor)
                 w.ToggleColorMode();
@@ -550,13 +552,10 @@ public partial class MainWindow : Form
         if (Sprites.Count <= 0)
             return null;
 
-        _currentAnimationCellIndex++;
-
-        if (_currentAnimationCellIndex >= Sprites.Count)
-            _currentAnimationCellIndex = 0;
-
-        for (var i = _currentAnimationCellIndex; i < Sprites.Count; i++)
+        for (var offset = 1; offset <= Sprites.Count; offset++)
         {
+            var i = (_currentAnimationCellIndex + offset) % Sprites.Count;
+
             if (Sprites[i].PreviewAnimationBehaviour != PreviewAnimationBehaviour.Animate)
                 continue;
 
@@ -735,7 +734,7 @@ public partial class MainWindow : Form
         if (_isAnimating)
         {
             timer1.Interval = 500;
-            _currentAnimationCellIndex = 0;
+            _currentAnimationCellIndex = -1;
         }
         else
         {

@@ -1,6 +1,5 @@
 ﻿using System;
 using System.IO;
-using System.Text;
 
 namespace Sprdef2.Export.ExportLogic.D64Logic;
 
@@ -10,6 +9,12 @@ public class D64DiskCreator
 
     public static void CreateD64WithPrg(string d64Path, string prgFileName, byte[] prgData, string diskName = "SPRDEF2 DISK")
     {
+        if (prgData == null)
+            throw new ArgumentNullException(nameof(prgData));
+
+        if (prgData.Length == 0 || prgData.Length > 664 * 254)
+            throw new ArgumentException(@"The program must fit on a 35-track disk with track 18 reserved.", nameof(prgData));
+
         var d64Buffer = new byte[D64ImageSize];
         FormatD64Structure(d64Buffer, diskName);
         const int startTrack = 1;
@@ -40,10 +45,26 @@ public class D64DiskCreator
             var entryOffset = bamOffset + 4 + (track - 1) * 4;
             var sectorsInTrack = GetSectorsInTrack(track);
             buffer[entryOffset] = (byte)sectorsInTrack; // Antal lediga sektorer
-            buffer[entryOffset + 1] = 0xFF; // Bitmask för lediga sektorer
-            buffer[entryOffset + 2] = 0xFF;
-            buffer[entryOffset + 3] = 0xFF;
+
+            for (var sector = 0; sector < sectorsInTrack; sector++)
+                buffer[entryOffset + 1 + sector / 8] |= (byte)(1 << (sector % 8));
         }
+
+        MarkSectorUsed(buffer, 18, 0);
+        MarkSectorUsed(buffer, 18, 1);
+    }
+
+    private static void MarkSectorUsed(byte[] buffer, int track, int sector)
+    {
+        var entryOffset = GetSectorOffset(18, 0) + 4 + (track - 1) * 4;
+        var bitmapOffset = entryOffset + 1 + sector / 8;
+        var mask = (byte)(1 << (sector % 8));
+
+        if ((buffer[bitmapOffset] & mask) == 0)
+            throw new InvalidOperationException("The sector is already allocated.");
+
+        buffer[bitmapOffset] &= (byte)~mask;
+        buffer[entryOffset]--;
     }
 
     private static int WriteFileData(byte[] buffer, byte[] prgData, int startTrack, int startSector)
@@ -57,6 +78,7 @@ public class D64DiskCreator
         {
             sectorsUsed++;
             var sectorOffset = GetSectorOffset(currentTrack, currentSector);
+            MarkSectorUsed(buffer, currentTrack, currentSector);
             var remainingData = prgData.Length - dataOffset;
 
             if (remainingData <= 254)
@@ -74,6 +96,9 @@ public class D64DiskCreator
             {
                 nextSector = 0;
                 nextTrack++;
+
+                if (nextTrack == 18)
+                    nextTrack++;
             }
 
             buffer[sectorOffset + 0] = (byte)nextTrack;
@@ -90,6 +115,7 @@ public class D64DiskCreator
     private static void AddFileToDirectory(byte[] buffer, string fileName, int fileStartTrack, int fileStartSector, int sectorCount)
     {
         var dirOffset = GetSectorOffset(18, 1);
+        buffer[dirOffset + 1] = 0xFF; // End of the directory chain.
         var nameBytes = ToPetsciiPadded(fileName, 16);
         buffer[dirOffset + 0x02] = 0x82;
         buffer[dirOffset + 0x03] = (byte)fileStartTrack;
@@ -133,13 +159,12 @@ public class D64DiskCreator
     {
         var result = new byte[length];
         // Fyll med 0xA0 (skiftat mellanslag) från start
-        for (int i = 0; i < length; i++)
+        for (var i = 0; i < length; i++)
             result[i] = 0xA0;
 
-        for (int i = 0; i < Math.Min(text.Length, length); i++)
+        for (var i = 0; i < Math.Min(text.Length, length); i++)
         {
-            char c = char.ToUpper(text[i]);
-            // Enkel ASCII->PETSCII-mappning för vanliga tecken
+            var c = char.ToUpper(text[i]);
             result[i] = (byte)c;
         }
 
