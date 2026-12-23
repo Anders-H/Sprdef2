@@ -98,8 +98,10 @@ public partial class MainWindow
         if (editor == null) return;
         _selectionHelp.Text = editor.IsPasting
             ? "Drag or use arrow keys to position.\n\nEnter: paste\nEsc: cancel\n\nPixels outside the sprite are clipped."
+            : editor.IsMovingSelection
+                ? "Move selection frame.\n\nEsc: restore position\n\nSprite pixels stay in place."
             : editor.HasSelection
-                ? $"Selected: {editor.SelectionBounds.Width} x {editor.SelectionBounds.Height}\n\nCtrl+C: copy\nCtrl+V: paste\nDelete: erase\nEsc: deselect"
+                ? $"Selected: {editor.SelectionBounds.Width} x {editor.SelectionBounds.Height}\n\nDrag: move frame\nCtrl+C: copy\nCtrl+V: paste\nDelete: erase\nEsc: deselect"
                 : "Drag to select pixels.\n\nCtrl+A: select all\nCtrl+V: paste";
     }
 
