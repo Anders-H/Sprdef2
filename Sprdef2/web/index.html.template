@@ -99,15 +99,18 @@
                 <h3 style="margin: 2rem 0 1rem 0;">The Developer</h3>
                 <p>As a dedicated computer programmer, I know that having the right tools makes all the difference. I don't just love classic systems; I love the craft of making software that respects the developer's time and workflow. Sprdef2 was designed with a clear philosophy: software should do exactly what you need it to do, efficiently and without clutter. By creating a seamless bridge to the Commodore 64, this editor is my contribution to keeping the vibrant C64 development community thriving with tools that just work.</p>
 
+                <figure class="developer-portrait">
+                    <img src="./3.jpg" alt="Anders Hesselbom" width="1368" height="2048" loading="lazy">
+                    <figcaption>Anders Hesselbom. Foto: <a href="https://www.instagram.com/andersnordquist" target="_blank" rel="noopener noreferrer">Anders Nordqvist</a></figcaption>
+                </figure>
+
                 <h3 style="margin: 2rem 0 1rem 0;">Open source!</h3>
                 <p>The <a href="https://github.com/Anders-H/Sprdef2" target="_blank">source code</a> for Sprdef2 is available under the Apache 2.0 license. Contributions are welcome!</p>
 
-                <div style="margin-top: 6rem;">
-                    <h3>Got Swish?</h3>
-                    <p>Support me by buying me a cup of coffee as a thank you for Sprdef2, 20 SEK (equivalent to approximately 2 EUR/USD/GBP).</p>
-                    <div class="screenshot-container">
-                        <img src="./swish.png" alt="Swish" style="width: 100%; max-width: 300px; height: auto;">
-                    </div>
+                <h3>Got Swish?</h3>
+                <p>Support me by buying me a cup of coffee as a thank you for Sprdef2, 20 SEK (equivalent to approximately 2 EUR/USD/GBP).</p>
+                <div class="screenshot-container">
+                    <img src="./swish.png" alt="Swish" style="width: 100%; max-width: 300px; height: auto;">
                 </div>
             </div>
         </section>
